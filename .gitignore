@@ -1,0 +1,8 @@
+# Ignore editor swap files
+*~
+*.swp
+*.bak
+
+# Ignore any specific build outputs or caches if they appear in your config directory
+result/
+.cache/
