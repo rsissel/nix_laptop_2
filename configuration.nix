@@ -25,13 +25,17 @@
   networking.networkmanager.enable = true;
 
   # Set your time zone.
-  time.timeZone = "Europe/Athens";
+  time.timeZone = "Europe/Skopje";
 
   # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
 
   # Enable the X11 windowing system.
   services.xserver.enable = true;
+
+  # Enable X desktop preferences
+	programs.xfconf.enable = true;
+	services.gvfs.enable = true;
 
   # Enable the GNOME Desktop Environment.
   services.xserver.displayManager.gdm.enable = true;
@@ -88,6 +92,13 @@ services.pcscd.enable = true;
     '';
   };
 
+  #Enable Bluetooth
+	hardware.bluetooth.enable = true;
+  	hardware.bluetooth.powerOnBoot = true;
+
+  # Optional GUI for pairing
+  	services.blueman.enable = true;
+
   # Install firefox.
   programs.firefox.enable = false;
 
@@ -105,15 +116,22 @@ services.pcscd.enable = true;
 	google-chrome
 	git
 	vivaldi
-	libreoffice-still
 	copyq
 	pdfmixtool
 	kdePackages.okular
-	nemo-with-extensions
 	wgnord
 	pcsclite
 	pcsc-tools
-	usbutils	
+	usbutils
+	brave
+	xfce.thunar
+	unzip
+	wpsoffice
+	fsearch
+	fastfetch
+	bitwarden-desktop
+	gnomeExtensions.paperwm
+		
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
