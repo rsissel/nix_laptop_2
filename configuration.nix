@@ -45,6 +45,7 @@
   services.xserver.xkb = {
     layout = "us";
     variant = "dvorak";
+    options = "caps:hyper";
   };
 
   # SD Card Support
@@ -93,8 +94,15 @@ services.pcscd.enable = true;
   };
 
   #Enable Bluetooth
-	hardware.bluetooth.enable = true;
-  	hardware.bluetooth.powerOnBoot = true;
+	hardware.bluetooth = {
+  enable = true;
+  powerOnBoot = true;
+  settings = {
+    General = {
+      Experimental = true;
+    };
+  };
+};
 
   # Optional GUI for pairing
   	services.blueman.enable = true;
@@ -107,6 +115,13 @@ services.pcscd.enable = true;
 
   # List packages installed in system profile. To search, run:
 
+services.syncthing = {
+  enable = true;
+  user = "rsissel";
+  dataDir = "/home/rsissel/Documents";    # Default folder for new synced folders
+  configDir = "/home/rsissel/.config/syncthing";   # Folder for Syncthing's settings and keys
+};
+
  
  # $ nix search wget
   environment.systemPackages = with pkgs; [
@@ -118,7 +133,6 @@ services.pcscd.enable = true;
 	vivaldi
 	copyq
 	pdfmixtool
-	kdePackages.okular
 	wgnord
 	pcsclite
 	pcsc-tools
@@ -126,13 +140,16 @@ services.pcscd.enable = true;
 	brave
 	xfce.thunar
 	unzip
-	wpsoffice
 	fsearch
 	fastfetch
 	bitwarden-desktop
 	gnomeExtensions.paperwm
-		
-  ];
+	libreoffice-fresh
+	wpsoffice
+	hypnotix
+	pinta 
+	syncthing
+];
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
