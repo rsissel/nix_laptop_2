@@ -121,7 +121,6 @@ services.syncthing = {
   dataDir = "/home/rsissel/Documents";    # Default folder for new synced folders
   configDir = "/home/rsissel/.config/syncthing";   # Folder for Syncthing's settings and keys
 };
-
  
  # $ nix search wget
   environment.systemPackages = with pkgs; [
@@ -146,9 +145,17 @@ services.syncthing = {
 	gnomeExtensions.paperwm
 	libreoffice-fresh
 	wpsoffice
-	hypnotix
 	pinta 
 	syncthing
+	localsend
+	gnome-tweaks
+	ntfs3g
+	openshot-qt
+	wineWowPackages.stable
+		(writeShellScriptBin "irfanview" ''
+    export WINEPREFIX="$HOME/.wine-irfanview"
+    wine "C:\\Program Files\\IrfanView\\i_view64.exe" "$@"
+  '')		
 ];
 
   # Some programs need SUID wrappers, can be configured further or are
